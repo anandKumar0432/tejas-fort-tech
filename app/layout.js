@@ -75,10 +75,6 @@ const structuredData = {
     postalCode: "805105",
     addressCountry: "IN",
   },
-  areaServed: {
-    "@type": "AdministrativeArea",
-    name: "Nalanda, Bihar, India",
-  },
   knowsAbout: [
     "AI and robotics education",
     "Robotics lab setup",
