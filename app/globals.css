@@ -1,0 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Hind:wght@400;500;600&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { @apply bg-paper text-ink font-body text-[17px] leading-relaxed; }
+h1, h2, h3 { @apply font-display text-navy leading-tight; }
+:focus-visible { outline: 3px solid #0B6FD0; outline-offset: 3px; }
+@layer components {
+  .wrap { @apply w-[92%] max-w-6xl mx-auto; }
+  .btn { @apply inline-block rounded-md bg-brand px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-navy; }
+  .btn-ghost { @apply inline-block rounded-md px-6 py-3 font-semibold ring-2 ring-inset transition hover:-translate-y-0.5; }
+  .tag { @apply mb-3 inline-block rounded-full bg-brand px-3 py-0.5 text-sm font-semibold text-white; }
+  .h2 { @apply mb-3 text-3xl font-bold md:text-[2.6rem]; }
+  .field { @apply w-full rounded-md border border-line bg-paper px-4 py-3; }
+}
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { *, .reveal { animation: none !important; transition: none !important; opacity: 1; transform: none; } }
