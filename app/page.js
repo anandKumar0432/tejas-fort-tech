@@ -138,19 +138,61 @@ export default function Home() {
             ))}
             <p>Office<br />{contact.address}</p>
           </Reveal>
-          <Reveal as="form" action={`https://formsubmit.co/${contact.info}`} method="POST" className="grid gap-3.5 rounded-xl border border-line bg-white p-8">
-            <input type="hidden" name="_subject" value="New enquiry from website" />
+          <Reveal
+            as="form"
+            action={`https://formsubmit.co/${contact.info.trim()}`}
+            method="POST"
+            className="grid gap-3.5 rounded-xl border border-line bg-white p-8"
+          >
+            <input type="hidden" name="_subject" value="New enquiry from Tejas Fort Tech" />
             <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_url" value="https://tejasforttech.in/" />
+
             <input type="text" name="_honey" className="hidden" />
-            <input name="name" placeholder="Your name" required className="field" />
-            <input name="phone" type="tel" placeholder="Phone number" required className="field" />
-            <input name="email" type="email" placeholder="Email" className="field" />
+
+            <input
+              type="text"
+              name="name"
+              placeholder="Your name"
+              autoComplete="name"
+              required
+              className="field"
+            />
+
+            <input
+              type="tel"
+              name="phone"
+              placeholder="Phone number"
+              autoComplete="tel"
+              required
+              className="field"
+            />
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Email"
+              autoComplete="email"
+              className="field"
+            />
+
             <select name="interest" required defaultValue="" className="field">
               <option value="">What do you need?</option>
-              {interests.map((x) => <option key={x}>{x}</option>)}
+              {interests.map((x) => (
+                <option key={x} value={x}>{x}</option>
+              ))}
             </select>
-            <textarea name="message" rows={4} placeholder="School/organisation name and details" className="field" />
-            <button type="submit" className="btn">Send enquiry</button>
+
+            <textarea
+              name="message"
+              rows={4}
+              placeholder="School/organisation name and details"
+              className="field"
+            />
+
+            <button type="submit" className="btn">
+              Send enquiry
+            </button>
           </Reveal>
         </div></section>
       </main>
